@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/estils.css">
+    <title>{{title}}</title>
+</head>
+<body>
+    {{> header site=.}}
+    
+    <h2>{{subtitle}}</h2>
+    <p>{{notice}}</p>
+
+    {{#if showWarning}}
+        <div class="warning">⚠️ Atenció: Aquesta és una zona de proves.</div>
+    {{/if}}
+</body>
+</html>
