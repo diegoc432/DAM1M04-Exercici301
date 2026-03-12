@@ -17,23 +17,22 @@ app.set('views', path.join(__dirname, 'views'));
 hbs.registerPartials(path.join(__dirname, 'views/partials'));
 app.use(express.static(path.join(__dirname, '../public')));
 
-// --- D) HELPER OBLIGATORI: lte ---
+// Helper lte
 hbs.registerHelper('lte', function (a, b) {
     return a <= b;
 });
 
-// --- B) RUTA / ---
+// Ruta principal
 app.get('/', (req, res) => {
     res.render('index', siteData);
 });
 
-// --- C) RUTA /informe ---
+// Ruta informe
 app.get('/informe', (req, res) => {
-    // Combinamos los datos en un solo objeto para la plantilla
     const combinedData = {
         site: siteData,
         cities: citiesData.cities,
-        countries: countriesData.countries // Para el lookup
+        countries: countriesData.countries 
     };
     res.render('informe', combinedData);
 });
